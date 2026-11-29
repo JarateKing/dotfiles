@@ -11,3 +11,6 @@ Thumbs.db
 
 # personal files
 .todo.txt
+
+# tool-specific files
+**/.claude/settings.local.json
