@@ -41,6 +41,10 @@
 !.hgrc
 !.pythonrc
 !.p4enviro
+!.claude/
+!.claude/CLAUDE.md
+!.claude/skills/
+!.claude/skills/**
 
 # re-ignore some things
 .emacs.d/eln-cache/
@@ -62,3 +66,4 @@
 .emacs.d/.persistent-scratch
 .emacs.d/.mc-lists.el
 scripts/dictionary/
+.claude/skills/synced/
