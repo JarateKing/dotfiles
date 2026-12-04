@@ -39,9 +39,29 @@ config.window_padding = {
   top = 0,
   bottom = 0,
 }
-config.color_scheme = "Ayu Mirage"
+config.color_scheme = "Ayu Mirage" -- base theme we override
 config.colors = {
 	background = '#0B1118',
+	ansi = {
+		"#11151C", -- black
+		"#E26E61", -- red
+		"#A6CC70", -- green
+		"#EDC065", -- yellow
+		"#50B3E5", -- blue
+		"#BDA4F4", -- purple
+		"#74D3B2", -- cyan
+		"#C7C7C7"  -- white
+	},
+	brights = {
+		"#686868", -- black
+		"#F28779", -- red
+		"#BAE67E", -- green
+		"#FFD580", -- yellow
+		"#73D0FF", -- blue
+		"#D4BFFF", -- purple
+		"#95E6CB", -- cyan
+		"#FFFFFF"  -- white
+	},
 	tab_bar = {
 		background = '#0B1118',
 		active_tab = {
