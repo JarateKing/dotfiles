@@ -1,0 +1,95 @@
+#!/usr/bin/env bash
+
+set -e
+
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd -P)
+
+all_categories='backlog todo in_progress testing done'
+
+# `kanban help`
+if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
+	echo "utility for managing a local markdown kanban board"
+	echo "intended for smaller hobby projects"
+	echo ""
+	echo "kanban          - shows the current board (todo, in_progress, testing)"
+	echo "kanban help     - display this help menu"
+	echo "kanban init     - creates a kanban directory structure"
+	echo "kanban backlog  - show backlogged tickets"
+	echo "kanban done     - show done tickets"
+	echo "kanban new      - create a new backlogged ticket"
+	echo "kanban move     - moves a ticket to a new status"
+	exit 0
+fi
+
+# `kanban init`
+if [[ "$1" == "init" ]]; then
+	for category in $all_categories; do
+		mkdir $category
+	done
+	exit 0
+fi
+
+if [[ "$1" == "backlog" ]]; then
+	python "$script_dir/helpers/kanban_list.py" "backlog"
+	exit 0
+fi
+
+if [[ "$1" == "done" ]]; then
+	python "$script_dir/helpers/kanban_list.py" "done"
+	exit 0
+fi
+
+if [[ "$1" == "new" ]]; then
+	if [ -z "$2" ]; then
+		echo "error: no ticket name supplied"
+		echo "ie. kanban new \"hello world\""
+		exit 1
+	fi
+	
+	newfile="${2// /_}.md"
+	for category in $all_categories; do
+		if [[ -f "$category/$newfile" ]]; then
+			echo "error: ticket already exists in $category"
+			exit 1
+		fi
+	done
+	
+	touch "backlog/$newfile"
+	exit 0
+fi
+
+if [[ "$1" == "move" ]]; then
+	if [ -z "$2" ]; then
+		echo "error: no ticket name supplied"
+		echo "ie. kanban move \"hello world\" \"todo\""
+		exit 1
+	fi
+	
+	if [ -z "$3" ]; then
+		echo "error: no status supplied"
+		echo "ie. kanban move \"hello world\" \"todo\""
+		exit 1
+	fi
+	
+	category_not_found="true"
+	for category in $all_categories; do
+		if [[ "$3" == "$category" ]]; then
+			category_not_found="false"
+		fi
+	done
+	if [[ "$category_not_found" == "true" ]]; then
+		echo "error: invalid category \"$3\""
+		exit 1
+	fi
+	
+	target="${2// /_}.md"
+	for category in $all_categories; do
+		if [[ -f "$category/$target" ]]; then
+			mv "$category/$target" "$3/$target"
+			exit 0
+		fi
+	done
+fi
+
+# `kanban`
+python "$script_dir/helpers/kanban_list.py"
