@@ -42,7 +42,7 @@ fi
 # `kanban init`
 if [[ "$1" == "init" ]]; then
 	for category in $all_categories; do
-		mkdir $category
+		mkdir -p $category
 	done
 	exit 0
 fi
