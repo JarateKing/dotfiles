@@ -36,6 +36,7 @@ if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
 	echo "kanban new      - create a new backlogged ticket"
 	echo "kanban move     - moves a ticket to a new status"
 	echo "kanban count    - shows how many tickets per status"
+	echo "kanban list     - shows the list of all tickets"
 	exit 0
 fi
 
@@ -47,18 +48,28 @@ if [[ "$1" == "init" ]]; then
 	exit 0
 fi
 
+# `kanban backlog`
 if [[ "$1" == "backlog" ]]; then
 	check_dir
 	python "$script_dir/helpers/kanban_list.py" "backlog"
 	exit 0
 fi
 
+# `kanban done`
 if [[ "$1" == "done" ]]; then
 	check_dir
 	python "$script_dir/helpers/kanban_list.py" "done"
 	exit 0
 fi
 
+# `kanban list`
+if [[ "$1" == "list" ]]; then
+	check_dir
+	python "$script_dir/helpers/kanban_list.py" $all_categories
+	exit 0
+fi
+
+# `kanban new`
 if [[ "$1" == "new" ]]; then
 	check_dir
 	
@@ -80,6 +91,7 @@ if [[ "$1" == "new" ]]; then
 	exit 0
 fi
 
+# `kanban move`
 if [[ "$1" == "move" ]]; then
 	check_dir
 	
@@ -115,6 +127,7 @@ if [[ "$1" == "move" ]]; then
 	done
 fi
 
+# `kanban count`
 if [[ "$1" == "count" ]]; then
 	check_dir
 	
