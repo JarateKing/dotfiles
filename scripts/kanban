@@ -18,6 +18,7 @@ if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
 	echo "kanban done     - show done tickets"
 	echo "kanban new      - create a new backlogged ticket"
 	echo "kanban move     - moves a ticket to a new status"
+	echo "kanban count    - shows how many tickets per status"
 	exit 0
 fi
 
@@ -89,6 +90,14 @@ if [[ "$1" == "move" ]]; then
 			exit 0
 		fi
 	done
+fi
+
+if [[ "$1" == "count" ]]; then
+	for category in $all_categories; do
+		count=$(find $category -maxdepth 1 -type f -printf '.' | wc -c)
+		echo -e "$count\t$category"
+	done
+	exit 0
 fi
 
 # `kanban`
