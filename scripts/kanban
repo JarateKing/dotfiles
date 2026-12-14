@@ -6,6 +6,23 @@ script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd -P)
 
 all_categories='backlog todo in_progress testing done'
 
+# for checking if this directory is a kanban board
+check_dir() {
+	category_not_found="false"
+	for category in $all_categories; do
+		if [ ! -d "$category" ]; then
+			category_not_found="true"
+		fi
+	done
+	if [[ "$category_not_found" == "true" ]]; then
+		echo "error: kanban board not initialized"
+		echo ""
+		echo "either check if you're in the right directory"
+		echo "or run 'kanban init' to setup the board"
+		exit 1
+	fi
+}
+
 # `kanban help`
 if [[ "$1" == "-h" || "$1" == "--help" || "$1" == "help" ]]; then
 	echo "utility for managing a local markdown kanban board"
@@ -31,16 +48,20 @@ if [[ "$1" == "init" ]]; then
 fi
 
 if [[ "$1" == "backlog" ]]; then
+	check_dir
 	python "$script_dir/helpers/kanban_list.py" "backlog"
 	exit 0
 fi
 
 if [[ "$1" == "done" ]]; then
+	check_dir
 	python "$script_dir/helpers/kanban_list.py" "done"
 	exit 0
 fi
 
 if [[ "$1" == "new" ]]; then
+	check_dir
+	
 	if [ -z "$2" ]; then
 		echo "error: no ticket name supplied"
 		echo "ie. kanban new \"hello world\""
@@ -60,6 +81,8 @@ if [[ "$1" == "new" ]]; then
 fi
 
 if [[ "$1" == "move" ]]; then
+	check_dir
+	
 	if [ -z "$2" ]; then
 		echo "error: no ticket name supplied"
 		echo "ie. kanban move \"hello world\" \"todo\""
@@ -93,6 +116,8 @@ if [[ "$1" == "move" ]]; then
 fi
 
 if [[ "$1" == "count" ]]; then
+	check_dir
+	
 	for category in $all_categories; do
 		count=$(find $category -maxdepth 1 -type f -printf '.' | wc -c)
 		echo -e "$count\t$category"
@@ -101,4 +126,5 @@ if [[ "$1" == "count" ]]; then
 fi
 
 # `kanban`
+check_dir
 python "$script_dir/helpers/kanban_list.py"
