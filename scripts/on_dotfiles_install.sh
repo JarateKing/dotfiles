@@ -7,7 +7,7 @@ export PATH=~/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH
 
 ## Packages
 
-nix profile add nixpkgs#git nixpkgs#emacs nixpkgs#neovim nixpkgs#ripgrep nixpkgs#zellij nixpkgs#gitu nixpkgs#htop nixpkgs#yazi
+nix profile add nixpkgs#git nixpkgs#emacs nixpkgs#neovim nixpkgs#ripgrep nixpkgs#zellij nixpkgs#gitu nixpkgs#htop nixpkgs#yazi nixpkgs#bat nixpkgs#doggo nixpkgs#tokei nixpkgs#python3 nixpkgs#mercurial
 
 ## Gnome configuration
 
