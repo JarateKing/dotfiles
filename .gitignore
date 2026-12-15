@@ -45,6 +45,9 @@
 !.claude/CLAUDE.md
 !.claude/skills/
 !.claude/skills/**
+!.claude/settings.json
+!.claude/hooks/
+!.claude/hooks/**
 
 # re-ignore some things
 .emacs.d/eln-cache/
@@ -67,3 +70,4 @@
 .emacs.d/.mc-lists.el
 scripts/dictionary/
 .claude/skills/synced/
+.claude/skills/.trash/
