@@ -44,6 +44,12 @@ alias please="sudo -E "
 alias reload_bashrc="source ~/.bashrc"
 alias reload_inputrc="bind -f ~/.inputrc"
 
+# nix support if path is overridden elsewhere
+if ! [[ "$PATH" =~ "/nix/var/nix/profiles/default" ]] && [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+	unset __ETC_PROFILE_NIX_SOURCED
+	. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
+
 # aliases for nix-shells, if available
 if command -v nix-shell 2>/dev/null; then
 	alias _emacs="nix-shell ~/nix-shells/emacs.nix"
