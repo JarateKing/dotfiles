@@ -2,12 +2,14 @@
 
 These dotfiles should be mostly setup as long as this repo is directly in the home directory. There's a few smaller things to finish setting up, some of which optional.
 
-## Fonts
+## Fonts (Windows)
 
-There are some fonts that are used by emacs that likely aren't installed by default:
+There are some fonts that are used by emacs that likely aren't installed by default on windows:
 
 - https://github.com/davestewart/minimap-font/tree/master
 - https://www.jetbrains.com/lp/mono/
+
+The `on_dotfiles_install.sh` script should install these and set them up automatically.
 
 ## Private Configs
 

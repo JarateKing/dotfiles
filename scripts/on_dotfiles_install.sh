@@ -7,7 +7,19 @@ export PATH=~/.nix-profile/bin:/nix/var/nix/profiles/default/bin:$PATH
 
 ## Packages
 
-nix profile add nixpkgs#git nixpkgs#emacs nixpkgs#neovim nixpkgs#ripgrep nixpkgs#zellij nixpkgs#gitu nixpkgs#htop nixpkgs#yazi nixpkgs#bat nixpkgs#doggo nixpkgs#tokei nixpkgs#python3 nixpkgs#mercurial
+nix profile add nixpkgs#git nixpkgs#emacs nixpkgs#neovim nixpkgs#ripgrep nixpkgs#zellij nixpkgs#gitu nixpkgs#htop nixpkgs#yazi nixpkgs#bat nixpkgs#doggo nixpkgs#tokei nixpkgs#python3 nixpkgs#mercurial nixpkgs#jetbrains-mono
+
+## Fonts
+
+### setup nix fonts
+mkdir -p ~/.local/share/fonts
+ln -sfn ~/.nix-profile/share/fonts ~/.local/share/fonts/nix
+
+### setup minimap font
+curl -fsSL -o ~/.local/share/fonts/Minimap.ttf https://raw.githubusercontent.com/davestewart/minimap-font/master/src/Minimap.ttf
+
+### reload fonts
+fc-cache -f
 
 ## Gnome configuration
 
