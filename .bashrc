@@ -54,6 +54,7 @@ fi
 if command -v nix-shell 2>/dev/null; then
 	alias _emacs="nix-shell ~/nix-shells/emacs.nix"
 	alias _art="export NIXPKGS_ALLOW_UNFREE=1; nix-shell --impure ~/nix-shells/art.nix"
+	alias _gamedev="nix-shell ~/nix-shells/gamedev.nix"
 fi
 
 # functions
