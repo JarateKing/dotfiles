@@ -182,14 +182,17 @@ update_prompt() {
 }
 setup_prompts() {
 	if [[ -n "$HAS_COLOR" ]]; then
-		local prompt_start='\[\e[0m\e[32m\e[1m\]'
-		local prompt_end='\[\e[0m\e[39m\]'
-		local infoline_bracket='\[\e[0m\e[40m\e[90m\]'
-		local nix_color='\[\e[0m\e[40m\e[37m\]'
-		local nix_level_color='\[\e[0m\e[40m\e[1m\e[2m\]'
-		local start_dir_color='\[\e[0m\e[40m\e[37m\]'
-		local end_dir_color='\[\e[1m\]'
-		local git_branch_color='\[\e[0m\e[40m\e[32m\e[2m\]'
+		if [ -n "$WEZTERM_EXECUTABLE" ]; then
+			local infoline_bg="\e[40m"
+		fi
+		local prompt_start="\[\e[0m\e[32m\e[1m\]"
+		local prompt_end="\[\e[0m\e[39m\]"
+		local infoline_bracket="\[\e[0m$infoline_bg\e[90m\]"
+		local nix_color="\[\e[0m$infoline_bg\e[37m\]"
+		local nix_level_color="\[\e[0m$infoline_bg\e[1m\e[2m\]"
+		local start_dir_color="\[\e[0m$infoline_bg\e[37m\]"
+		local end_dir_color="\[\e[1m\]"
+		local git_branch_color="\[\e[0m$infoline_bg\e[32m\e[2m\]"
 	fi
 
 	local infoline="$infoline_bracket["
