@@ -61,4 +61,5 @@
 .emacs.d/projects
 .emacs.d/.persistent-scratch
 .emacs.d/.mc-lists.el
+.emacs.d/projects.eld
 scripts/dictionary/
