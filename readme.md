@@ -9,7 +9,7 @@
     
     # setup in home directory
     chmod -R 755 ./dotfiles
-    rsync -a --remove-source-files ./dotfiles/ ./
+    cp -r dotfiles/. .
     rm -rf ./dotfiles
     git submodule update --init --recursive
     
