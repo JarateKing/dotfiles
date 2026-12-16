@@ -39,6 +39,7 @@ config.window_padding = {
   top = 0,
   bottom = 0,
 }
+config.enable_wayland = false
 config.color_scheme = "Ayu Mirage" -- base theme we override
 config.colors = {
 	background = '#0B1118',
