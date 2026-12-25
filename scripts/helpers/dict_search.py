@@ -74,6 +74,10 @@ for arg in sys.argv[2:]:
     else:
         include_regex.append(arg)
 
+pool_counts = {}
+for char in set(letterpool):
+    pool_counts[char] = letterpool.count(char)
+
 total = 0
 count = 0
 
@@ -99,11 +103,10 @@ with open(sys.argv[1]) as words:
             if not word.isalpha():
                 is_good = False
             else:
-                letterpool = letterpool.lower()
-                wildcards = letterpool.count('?')
-                
-                for char in 'abcdefghijklmnopqrstuvwxyz':
-                    curcount = lowercase.count(char) - letterpool.count(char)
+                wildcards = pool_counts.get('?', 0)
+
+                for char in set(lowercase):
+                    curcount = lowercase.count(char) - pool_counts.get(char, 0)
                     if curcount > 0:
                         wildcards -= curcount
                 
