@@ -1,3 +1,8 @@
 #!/usr/bin/env bash
 
-git log --graph --pretty=tformat:"%Cred%an %Creset%s %Cgreen%as%Creset" "$@"
+GRAPH="--graph"
+if [[ " $* " == *" -n 1 "* ]]; then
+	GRAPH=""
+fi
+
+git log $GRAPH --pretty=tformat:"%Cred%an %Creset%s %Cgreen%as%Creset" "$@"
