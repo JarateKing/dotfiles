@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
-lines=$(git config -l | grep alias | cut -c 7- | sort)
+lines=$(git config -l | grep '^alias\.' | cut -c 7- | sort)
 
 echo "$lines" | while read line ; do
-	name=$(echo $line | grep -o '.*=' | sed 's/.$//')
-	cmd=$(echo $line | grep -o '=.*' | sed 's/^.//')
+	name="${line%%=*}"
+	cmd="${line#*=}"
 		
 	if [[ ${cmd::1} == "!" ]]; then
-		cmd=$(echo "$cmd" | sed 's/^.//')
+		cmd="${cmd:1}"
 	else
 		cmd="git $cmd"
 	fi
