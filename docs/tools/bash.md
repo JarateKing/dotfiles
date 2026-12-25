@@ -18,6 +18,7 @@ Some of these utilities are useful for configuring a terminal, others are genera
 - `copy` will copy text to the clipboard. It's meant to be a portable wrapper, so you can use it like `echo "hi" | copy` on any OS.
 - `dict_search` will grab a word list and match each word against regex.
 - `gen_password` will generate random (base64) characters. A number argument can be supplied to set the number of characters (default 8).
+- `kanban` manages very simple kanban-like boards for project management, stored locally as markdown files. Intended for smaller personal projects.
 - `list_paths` will list each entry in `$PATH` as well as how many files that directory contains.
 - `notfetch` is a quick-and-simple alternative to `neofetch` and programs like it, because I didn't really like anything of the existing options.
 - `on_dotfiles_install.sh` is a script that's meant to run on install. This will just install some key programs (ie. `git`, `emacs`) and set some default settings in gnome.

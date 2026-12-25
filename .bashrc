@@ -44,10 +44,17 @@ alias please="sudo -E "
 alias reload_bashrc="source ~/.bashrc"
 alias reload_inputrc="bind -f ~/.inputrc"
 
+# nix support if path is overridden elsewhere
+if ! [[ "$PATH" =~ "/nix/var/nix/profiles/default" ]] && [ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]; then
+	unset __ETC_PROFILE_NIX_SOURCED
+	. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
+
 # aliases for nix-shells, if available
 if command -v nix-shell 2>/dev/null; then
 	alias _emacs="nix-shell ~/nix-shells/emacs.nix"
 	alias _art="export NIXPKGS_ALLOW_UNFREE=1; nix-shell --impure ~/nix-shells/art.nix"
+	alias _gamedev="nix-shell ~/nix-shells/gamedev.nix"
 fi
 
 # functions
@@ -175,14 +182,17 @@ update_prompt() {
 }
 setup_prompts() {
 	if [[ -n "$HAS_COLOR" ]]; then
-		local prompt_start='\[\e[0m\e[32m\e[1m\]'
-		local prompt_end='\[\e[0m\e[39m\]'
-		local infoline_bracket='\[\e[0m\e[40m\e[90m\]'
-		local nix_color='\[\e[0m\e[40m\e[37m\]'
-		local nix_level_color='\[\e[0m\e[40m\e[1m\e[2m\]'
-		local start_dir_color='\[\e[0m\e[40m\e[37m\]'
-		local end_dir_color='\[\e[1m\]'
-		local git_branch_color='\[\e[0m\e[40m\e[32m\e[2m\]'
+		if [ -n "$WEZTERM_EXECUTABLE" ]; then
+			local infoline_bg="\e[40m"
+		fi
+		local prompt_start="\[\e[0m\e[32m\e[1m\]"
+		local prompt_end="\[\e[0m\e[39m\]"
+		local infoline_bracket="\[\e[0m$infoline_bg\e[90m\]"
+		local nix_color="\[\e[0m$infoline_bg\e[37m\]"
+		local nix_level_color="\[\e[0m$infoline_bg\e[1m\e[2m\]"
+		local start_dir_color="\[\e[0m$infoline_bg\e[37m\]"
+		local end_dir_color="\[\e[1m\]"
+		local git_branch_color="\[\e[0m$infoline_bg\e[32m\e[2m\]"
 	fi
 
 	local infoline="$infoline_bracket["
