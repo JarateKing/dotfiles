@@ -2,34 +2,58 @@
 
 prev_dir=""
 
-# most of this is to create a `tree`-like display
-# I can't guarantee `tree` is available though...
-# so instead I just do a simple version manually.
+# tree-like | per directory level
+get_indent() {
+	slashes="${1//[^\/]/}"
+	indent=""
+	for ((i = 0; i < ${#slashes}; i++)); do
+		indent+="| ";
+	done
+}
+
+# most recent commit info per file
+declare -A file_infos
+history=$(git log --relative --name-only --date="short" --pretty=$'format:\e[0;32m%cd \e[0;35m%cn' -- "$@")
+while read line ; do
+	if [[ "$line" == $'\e'* ]]; then
+		commit_info="$line"
+	elif [[ -n "$line" && -z "${file_infos[$line]}" ]]; then
+		file_infos[$line]="$commit_info"
+	fi
+done <<< "$history"
+
+# modified files
+declare -A file_statuses
+statuses=$(git status -s --untracked-files=no -- "$@")
+while read line ; do
+	path="${line#* }"
+	file_statuses[${path##* -> }]="$line"
+done <<< "$statuses"
 
 lines=$(git ls-files "$@")
 
 echo "$lines" | while read line ; do
-	current_dir=$(dirname "$line")
+	current_dir="${line%/*}"
+	[[ "$current_dir" == "$line" ]] && current_dir="."
 	if [[ "$prev_dir" != "$current_dir"* ]]; then
 		parent_dir=""
 		for parent in ${current_dir//\// }; do
 			parent_dir="$parent_dir/$parent"
-			parent_dir=$(echo "$parent_dir" | sed -e 's/^\///')
-			# echo "$parent_dir"
+			parent_dir="${parent_dir#/}"
 			if [[ "$parent_dir" != "." && "$prev_dir" != "$parent_dir"* ]]; then
-				dirname=$(basename "$parent_dir")
-				indent=$(echo "$parent_dir" | sed -e 's/[^\/]*\//| /g' -e 's/^\(\(| \)*\)\(.\)*/\1/g')
+				dirname="${parent_dir##*/}"
+				get_indent "$parent_dir"
 				echo -e "\e[0;90m$indent\e[1;34m$dirname\e[0m"
 			fi
 		done
-		
+
 		prev_dir="$current_dir"
 	fi
-	
-	filename=$(basename "$line")
-	indent=$(echo "$line" | sed -e 's/[^\/]*\//| /g' -e 's/^\(\(| \)*\)\(.\)*/\1/g')
-	file_info=$(git log -1 --date="short" --pretty="format:\e[0;32m%cd \e[0;35m%cn" "$line")
-	file_status=$(git status -s "$line")
+
+	filename="${line##*/}"
+	get_indent "$line"
+	file_info="${file_infos[$line]}"
+	file_status="${file_statuses[$line]}"
 	filename_colour="\e[0m"
 	if [[ -n $file_status ]]; then
 		filename_colour="\e[0;33m"
