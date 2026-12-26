@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
 
-## most recent commit
-git logs -n 1
-
-## status
-echo ""
-git status -sb
-
-## files changed/added, lines added/removed
-if [[ `git status --porcelain` ]]; then
-	echo ""
-	git diff HEAD --shortstat
-	
+# get state
+status=$(git -c color.status=always status -sb)
+lastcommit=$(git -c color.ui=always logs -n 1)
+if [[ "$status" == *$'\n'* ]]; then
+	filechanges=$(git diff HEAD --shortstat)
 	untracked_files=$(git ls-files --others --exclude-standard)
 	filecount=$(printf '%s' "$untracked_files" | grep -c '^')
 	linecount=$(printf '%s' "$untracked_files" | xargs -r -d '\n' cat | wc -l)
+fi
+
+# print state
+echo "Previous: $lastcommit"
+echo ""
+echo "$status"
+if [[ "$status" == *$'\n'* ]]; then
+	echo ""
+	if [[ -n "$filechanges" ]]; then
+		echo "$filechanges"
+	fi
 	echo " $filecount new files, $linecount lines total(+)"
 fi
