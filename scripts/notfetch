@@ -44,6 +44,11 @@ split_center() {
 	printf '%*.*s%b%b%s%*.*s\n' 0 "$leftpad" "$padding" "$1" "$2" "$3" 0 "$rightpad" "$padding"
 }
 
+# draw the labeled fields
+display_field() {
+	split_center "$start$1$end" "$divider" "$2"
+}
+
 # fetch the system data that we'll be printing
 setup_variables() {
 	notfetch_bashversion=$BASH_VERSION
@@ -70,11 +75,15 @@ print_notfetch() {
 	local start="\e[32m\e[1m"
 	local end="\e[0m\e[39m"
 
-	split_center "$start Operating System$end" "$divider" "$notfetch_osname"
-	split_center "$start Desktop Environment$end" "$divider" "$notfetch_desktopenvironment"
-	split_center "$start Kernel$end" "$divider" "$notfetch_kernel"
-	#split_center "$start Bash Version$end" "$divider" "$notfetch_bashversion"
-	split_center "$start Shell$end" "$divider" "$notfetch_terminal"
+	display_field "Operating System" "$notfetch_osname"
+	
+	if [[ "$OSTYPE" != "msys" && "$OSTYPE" != "cygwin" ]]; then
+		display_field "Desktop Environment" "$notfetch_desktopenvironment"
+	fi
+	
+	display_field "Kernel" "$notfetch_kernel"
+	display_field "Bash Version" "$notfetch_bashversion"
+	display_field "Terminal" "$notfetch_terminal"
 }
 
 # print the color palette
