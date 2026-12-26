@@ -4,13 +4,24 @@
 ## todo: make more options that can be added with cli arguments
 ## todo: also make an option to not echo the blank clear lines.
 
+shopt -s extglob
+
+termwidth="$(tput cols)"
+printf -v padding '%0.1s' ' '{1..500}
+
+# sets $visible to arg with escape sequences stripped
+get_visible() {
+	printf -v visible '%b' "$1"
+	visible="${visible//$'\e'*([^m])m/}"
+}
+
 # draw text centered horizontally in terminal
 center() {
-	local termwidth="$(tput cols)"
-	local padding="$(printf '%0.1s' ' '{1..500})"
-	local strlen="$(echo -n -e "$1" | sed "s/$(echo -e "\e")[^m]*m//g")"
-	local leftpad="$(((termwidth - ${#strlen})/2))"
-	local rightpad="$(((termwidth - ${#strlen} + 1)/2))"
+	get_visible "$1"
+	local strlen=${#visible}
+	
+	local leftpad="$(((termwidth - strlen)/2))"
+	local rightpad="$(((termwidth - strlen + 1)/2))"
 	
 	printf '%*.*s%b%*.*s\n' 0 "$leftpad" "$padding" "$1" 0 "$rightpad" "$padding"
 }
@@ -18,13 +29,17 @@ center() {
 # draw two bits of text, with a horizontally centered divider between them
 # $1 is the left text, $2 is the divider text, #3 is the right text
 split_center() {
-	local termwidth="$(tput cols)"
-	local padding="$(printf '%0.1s' ' '{1..500})"
-	local strlen1="$(echo -n -e "$1" | sed "s/$(echo -e "\e")[^m]*m//g")"
-	local strlen2="$(echo -n -e "$2" | sed "s/$(echo -e "\e")[^m]*m//g")"
-	local strlen3="$(echo -n -e "$3" | sed "s/$(echo -e "\e")[^m]*m//g")"
-	local leftpad="$(((termwidth - ${#strlen1} * 2 - ${#strlen2})/2))"
-	local rightpad="$(((termwidth - ${#strlen3} * 2 - ${#strlen2} + 1)/2))"
+	get_visible "$1"
+	local strlen1=${#visible}
+	
+	get_visible "$2"
+	local strlen2=${#visible}
+	
+	get_visible "$3"
+	local strlen3=${#visible}
+	
+	local leftpad="$(((termwidth - strlen1 * 2 - strlen2)/2))"
+	local rightpad="$(((termwidth - strlen3 * 2 - strlen2 + 1)/2))"
 	
 	printf '%*.*s%b%b%s%*.*s\n' 0 "$leftpad" "$padding" "$1" "$2" "$3" 0 "$rightpad" "$padding"
 }
@@ -78,7 +93,7 @@ print_blanks() {
     local linetotal=$(tput lines)
     local linestoprint=$((linetotal - $linecount - 1))
 
-    for i in $(seq 1 $linestoprint); do
+    for ((i = 0; i < linestoprint; i++)); do
         echo ""
     done
 }
