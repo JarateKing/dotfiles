@@ -31,17 +31,22 @@ split_center() {
 
 # fetch the system data that we'll be printing
 setup_variables() {
-	local parentprocess="$(grep -i -F "PPid:" "/proc/${1:-$PPID}/status" | sed "s/[^0-9]*//g")"
-	local terminalname="$(< "/proc/${!:-$parentprocess}/comm")"
-	
-	# we assume that these will work, and don't check for other distros
-	# in other words, this only works for fedora with gnome
-	# support for other distros is a TODO but low priority
-	notfetch_osname=$(hostnamectl --json=pretty | grep -o '"OperatingSystemPrettyName" : "[^"]*' | grep -o '[^"]*$')
 	notfetch_bashversion=$BASH_VERSION
-	notfetch_kernel=$(uname -sr | sed "s/Linux //g")
-	notfetch_desktopenvironment=$(gnome-shell --version | sed "s/Shell //g")
-	notfetch_terminal=$(echo $terminalname | sed "s/-$//g")
+
+	if [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" ]]; then
+		winver=$(cmd //c ver | grep -o '[0-9][0-9.]*')
+		IFS=. read -r _ _ build _ <<< "$winver"
+		notfetch_osname="Windows $([ "$build" -ge 22000 ] && echo 11 || echo 10)"
+		notfetch_kernel="NT $winver"
+		notfetch_desktopenvironment="Explorer"
+		notfetch_terminal=${TERM_PROGRAM:-unknown}
+	else
+		notfetch_osname=$(. /etc/os-release; echo "$PRETTY_NAME")
+		notfetch_kernel=$(uname -r)
+		notfetch_desktopenvironment=$XDG_CURRENT_DESKTOP
+		notfetch_terminal=${TERM_PROGRAM:-$(ps -o comm= -p $(ps -o ppid= -p $PPID))}
+		notfetch_terminal=${notfetch_terminal%-}
+	fi
 }
 
 # print system data
