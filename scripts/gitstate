@@ -5,9 +5,20 @@ status=$(git -c color.status=always status -sb)
 lastcommit=$(git -c color.ui=always logs -n 1)
 if [[ "$status" == *$'\n'* ]]; then
 	filechanges=$(git diff HEAD --shortstat)
+	filechanges="${filechanges# }"
 	untracked_files=$(git ls-files --others --exclude-standard)
 	filecount=$(printf '%s' "$untracked_files" | grep -c '^')
 	linecount=$(printf '%s' "$untracked_files" | xargs -r -d '\n' cat | wc -l)
+	
+	fileplural=""
+	if [[ "$filecount" != "1" ]]; then
+		fileplural="s"
+	fi
+	
+	lineplural=""
+	if [[ "$linecount" != "1" ]]; then
+		lineplural="s"
+	fi
 fi
 
 # print state
@@ -19,5 +30,5 @@ if [[ "$status" == *$'\n'* ]]; then
 	if [[ -n "$filechanges" ]]; then
 		echo "$filechanges"
 	fi
-	echo " $filecount new files, $linecount lines total(+)"
+	echo "$filecount new file$fileplural, $linecount line$lineplural total(+)"
 fi
