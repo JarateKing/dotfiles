@@ -2,5 +2,5 @@
 
 port="${1:-8000}"
 
-python -m webbrowser "http://127.0.0.1:$port"
+(sleep 1; python -m webbrowser "http://127.0.0.1:$port") &
 python -m http.server --bind 127.0.0.1 "$port"
