@@ -51,7 +51,7 @@ if ! [[ "$PATH" =~ "/nix/var/nix/profiles/default" ]] && [ -e /nix/var/nix/profi
 fi
 
 # aliases for nix-shells, if available
-if command -v nix-shell 2>/dev/null; then
+if command -v nix-shell >/dev/null 2>/dev/null; then
 	alias _emacs="nix-shell ~/nix-shells/emacs.nix"
 	alias _art="NIXPKGS_ALLOW_UNFREE=1 nix-shell --impure ~/nix-shells/art.nix"
 	alias _gamedev="nix-shell ~/nix-shells/gamedev.nix"
