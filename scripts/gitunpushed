@@ -3,11 +3,15 @@
 set -e
 
 count=$(git rev-list --count @{u}..HEAD)
+plural=""
+if [[ "$count" != "1" ]]; then
+	plural="s"
+fi
 
 if [ "$count" = "0" ]; then
 	echo "No unpushed commits"
 	exit 0
 fi
 
-echo -e "\e[1;34m$count unpushed commits\e[0m"
+echo -e "\e[1;34m$count unpushed commit$plural\e[0m"
 git logs @{u}..HEAD
