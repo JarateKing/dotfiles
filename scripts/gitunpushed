@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+set -e
+
+count=$(git rev-list --count @{u}..HEAD)
+
+if [ "$count" = "0" ]; then
+	echo "No unpushed commits"
+	exit 0
+fi
+
+echo -e "\e[1;34m$count unpushed commits\e[0m"
+git logs @{u}..HEAD

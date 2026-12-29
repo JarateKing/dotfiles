@@ -14,6 +14,7 @@
 	state = !"gitstate"
 	summary = !"gitsummary"
 	tags = !"gitrefs refs/tags"
+	unpushed = !"gitunpushed"
 	wordiffs = !"gitdiffs -w --word-diff=color"
 	who = !"gitwho"
 
@@ -45,6 +46,7 @@
 	state = on
 	summary = on
 	tags = on
+	unpushed = on
 	wordiff = on
 	wordiffs = on
 
