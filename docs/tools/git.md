@@ -45,6 +45,7 @@ There are a few aliases that either serve as shortcuts for common options, or ne
 - `git summary` will show various bits of info about the repository.
 - `git tags` lists all tags, sorted by date.
 - `git uncommit` will undo the most recent commit, bringing the changes back to staging.
+- `git unpushed` will list all the currently unpushed commits on your current branch.
 - `git unstage` will unstage files that are currently staged.
 - `git unstaging` will open an interactive menu that can unstage individual changes within files.
 - `git untrack-ignored` will mark files for deletion if they've been added to `.gitignore`.
