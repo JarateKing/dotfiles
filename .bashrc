@@ -77,8 +77,8 @@ verbose() {
 ### with an argument, will cd to the directory and ls as well.
 ### with - as the argument, will go to the previous directory.
 cs() {
-    if [ "$@" ]; then
-		if [ "$@" = "-" ]; then
+    if [ -n "$1" ]; then
+		if [ "$1" = "-" ]; then
 			if ! command popd > /dev/null ; then
 				return
 			fi
@@ -100,7 +100,7 @@ cs() {
 }
 ## cs directories, edit files (in neovim)
 cse() {
-	if [ -d "$@" ]; then
+	if [ -d "$1" ]; then
 		cs "$@"
 	else
 		nvim "$@"
