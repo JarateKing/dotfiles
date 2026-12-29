@@ -10,6 +10,14 @@ helpmenu() {
 	echo "-w, --whitespace  Don't strip whitespace"
 }
 
+# trims leading and trailing whitespace, keeping everything in between as-is
+strip_whitespace() {
+	text=$(cat)
+	text="${text#"${text%%[![:space:]]*}"}"
+	text="${text%"${text##*[![:space:]]}"}"
+	printf '%s' "$text"
+}
+
 SHOW_OUTPUT=true
 STRIP_WHITESPACE=true
 
@@ -31,6 +39,8 @@ done
 
 if [[ "$OSTYPE" == "msys" ]]; then
 	toexec="cat > /dev/clipboard"
+elif [ -n "$WAYLAND_DISPLAY" ] && hash wl-copy 2>/dev/null; then
+	toexec="wl-copy"
 elif hash xclip 2>/dev/null; then
 	toexec="xclip -selection clipboard"
 elif hash pbcopy 2>/dev/null; then
@@ -41,7 +51,7 @@ else
 fi
 
 if [ "$STRIP_WHITESPACE" = "true" ]; then
-	toexec="xargs echo -n | $toexec"
+	toexec="strip_whitespace | $toexec"
 fi
 
 if [ "$SHOW_OUTPUT" = "true" ]; then
