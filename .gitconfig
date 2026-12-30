@@ -3,6 +3,7 @@
 	aliases = !"gitaliases"
 	branches = !"gitrefsall"
 	churn = !"gitchurn"
+	deleted = !"gitdeleted"
 	diffs = !"gitdiffs"
 	ignore = !"gitignore"
 	largest = !"gitlargest"

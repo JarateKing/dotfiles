@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+shopt -s extglob
+
+## get files that were deleted at one point
+deleted=$(git log --diff-filter=D --name-only --format=format: -- . | sort -u)
+deleted="${deleted##*([[:space:]])}"
+
+## check which ones were later re-added
+readded=$(git ls-files ${deleted//$'\n'/ } | sort -u)
+readded="${readded##*([[:space:]])}"
+
+## and use that to get the ones that weren't readded
+removed=$(comm -23 <(echo "$deleted") <(echo "$readded"))
+
+echo "$removed"
