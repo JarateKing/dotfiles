@@ -24,10 +24,12 @@ There are a few aliases that either serve as shortcuts for common options, or ne
 - `git aliases` will show all aliases added to the config.
 - `git amend` will modify the most recent commit.
 - `git branches` will combine both `git local-branches` and `git remote-branches`.
+- `git clean-branches` will prune deleted remote branches and delete any branches that have been merged into args (ie. `git clean-branches develop main`) without any further commits.
 - `git churn` will show how frequently files were edited.
 - `git contributors` will show the repo's contributors as well as how many commits they made.
 - `git current-branch` will show the current local branch.
 - `git default-branch` will show the default branch on `origin`.
+- `git deleted` will list files that exist in git history but have since been deleted.
 - `git diffs` will show the diffs of both staged and unstaged files.
 - `git directory` will show the top-level directory of the current git repo.
 - `git discard` will open an interactive menu that can discard individual changes within files.
@@ -45,6 +47,7 @@ There are a few aliases that either serve as shortcuts for common options, or ne
 - `git summary` will show various bits of info about the repository.
 - `git tags` lists all tags, sorted by date.
 - `git uncommit` will undo the most recent commit, bringing the changes back to staging.
+- `git undelete` will re-create a file that exists in the git history but has been deleted.
 - `git unpushed` will list all the currently unpushed commits on your current branch.
 - `git unstage` will unstage files that are currently staged.
 - `git unstaging` will open an interactive menu that can unstage individual changes within files.
