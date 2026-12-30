@@ -2,6 +2,7 @@
 	# these exist as scripts, but we can use them via `git churn` now too
 	aliases = !"gitaliases"
 	branches = !"gitrefsall"
+	clean-branches = !"gitcleanbranches"
 	churn = !"gitchurn"
 	deleted = !"gitdeleted"
 	diffs = !"gitdiffs"

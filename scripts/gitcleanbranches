@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+
+set -e
+
+if [[ $# -eq 0 ]]; then
+	echo "error: no default/merge-target branches listed as args"
+	exit 1
+fi
+
+# remove any deleted remote branches
+git fetch --prune
+
+# remove deleted worktrees as well
+git worktree prune
+
+# delete local branches merged into any target with no further commits
+merged=$(printf -- '--merged=origin/%s ' "$@")
+excludes=$(printf '%s\n' '' "$@")
+git branch $merged --format='%(if)%(worktreepath)%(then)%(else)%(refname:short)%(end)' | grep -vxF "$excludes" | xargs -r git branch -D
