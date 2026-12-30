@@ -15,6 +15,7 @@
 	state = !"gitstate"
 	summary = !"gitsummary"
 	tags = !"gitrefs refs/tags"
+	undelete = !"gitundelete"
 	unpushed = !"gitunpushed"
 	wordiffs = !"gitdiffs -w --word-diff=color"
 	who = !"gitwho"
@@ -38,6 +39,7 @@
 [pager]
 	aliases = on
 	churn = on
+	deleted = on
 	diffs = on
 	ignored = on
 	list-files = on

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+if [ -z "$1" ]; then
+	echo "no deleted file to restore"
+	exit 1
+fi
+
+git checkout $(git rev-list -n 1 HEAD -- "$1")^ -- "$1"
