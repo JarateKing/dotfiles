@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 set -e
+set -f
 
 if [[ $# -eq 0 ]]; then
 	echo "error: no default/merge-target branches listed as args"
@@ -13,7 +14,25 @@ git fetch --prune
 # remove deleted worktrees as well
 git worktree prune
 
-# delete local branches merged into any target with no further commits
-merged=$(printf -- '--merged=origin/%s ' "$@")
-excludes=$(printf '%s\n' '' "$@")
-git branch $merged --format='%(if)%(worktreepath)%(then)%(else)%(refname:short)%(end)' | grep -vxF "$excludes" | xargs -r git branch -D
+# attempt to expand release/* into release/1.0.0 release/1.1.0 etc.
+targets=$(git for-each-ref --format='%(refname:lstrip=3)' $(printf 'refs/remotes/origin/%s ' "$@"))
+if [[ -z "$targets" ]]; then
+	echo "error: no remote branches match the args"
+	exit 1
+fi
+
+# get local branches merged into any target with no further commits
+merged=$(printf -- '--merged=origin/%s ' $targets)
+excludes=$(printf '%s\n' '' $targets)
+todelete=$(git branch $merged --format='%(if)%(worktreepath)%(then)%(else)%(refname:short)%(end)' | grep -vxF "$excludes" || true)
+if [[ -z "$todelete" ]]; then
+	echo "no branches to clean"
+	exit 0
+fi
+
+# let the user verify correctness first
+echo "$todelete"
+read -p "delete these branches? [y/N] " answer
+if [[ "$answer" == "y" ]]; then
+	echo "$todelete" | xargs git branch -D
+fi
